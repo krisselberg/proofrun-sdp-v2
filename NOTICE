@@ -1,0 +1,46 @@
+proofrun-sdp-v2
+Copyright 2026 Kristoffer Selberg / ProofRun Contributors
+
+Original code, Lean 4 proof modules, generators, verification scripts, and
+documentation in this repository are licensed under the Apache License,
+Version 2.0 (see LICENSE), except for the third-party adapted material
+explicitly identified below.
+
+===============================================================================
+Third-Party Attribution and License Notice (CC BY 4.0)
+===============================================================================
+
+This repository contains compatibility definitions and 6D zonal polynomial
+tables adapted from:
+
+  Work:      kissing-numbers-lasserre (Release v3, commit 46c736d)
+  Author:    Tejasvi S. Tomar
+  Copyright: Copyright (c) 2026 Tejasvi S. Tomar
+  Source:    https://github.com/tejasvi/kissing-numbers-lasserre/releases/tag/v3
+             (release asset `lean_proofs.tar.gz`)
+  License:   Creative Commons Attribution 4.0 International (CC BY 4.0)
+             https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Specifically:
+
+1. `ProofrunSdpV2/HoulbergBridge.lean`:
+   - Namespace `TomarCompat` (definitions `ZTerm`, `Cfg`, `irreps`, `weven`,
+     `dTensor`, `isAdmissible`, `admTuples`, `zonalFile`, `eltPt`, `ipsPts`,
+     `evalZonal`, `zhat`, `ZonalPSD`, `zonalTable6x14*`, and `cfg676`) is
+     adapted under CC BY 4.0 from Tomar v3 (`Cos13/Statement.lean`,
+     `Cos13/V2/Statement.lean`, `Cos13Core/Comb.lean`, `Cos13Core/Zonal.lean`,
+     `Cos13Core/ZonalData6x14.lean`, and `Cos13Core/Cfg676.lean`).
+   - Modifications made: renamed namespace from `Cos13` to `TomarCompat`,
+     added `deriving DecidableEq, Repr, Inhabited` to `ZTerm`, and split the
+     490-key, 22,533-term table literal into 16 chunks (`zonalTable6x14_c0`..`c15`)
+     concatenated as `zonalTable6x14`.
+   - The bridge lemmas and theorems in namespace `ProofrunSdpV2.HoulbergBridge`
+     (including `transport676` and `not_zonalPSD_perturbed`) are original works
+     licensed under the Apache License, Version 2.0.
+
+2. `ProofrunSdpV2/A6Cos13/ZonalCfg.lean`:
+   - The 6D zonal polynomial table (`cfg6_cos13`, 490 keys, 22,533 terms) is
+     adapted under CC BY 4.0 from Tomar v3 `Cos13Core/ZonalData6x14.lean`
+     (retyped into `ProofrunSdpV2.ZonalTerm`, regrouped into chunks, with 121
+     diagonal `i = j` term lists reordered into multiset-equivalent order).
+   - No endorsement by the original author is implied.

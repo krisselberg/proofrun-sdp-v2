@@ -1,0 +1,18 @@
+module
+public import ProofrunSdpV2
+public import ProofrunSdpV2.FastBuckets
+public import ProofrunSdpV2.A6Cos13.Constraints.C4.S4Equiv_sos4_1_3_data
+
+@[expose] public section
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
+open ProofrunSdpV2
+open ProofrunSdpV2.A6Cos13.Constraints.C4.S4Equiv_sos4_1_3_data
+
+namespace ProofrunSdpV2.A6Cos13.Constraints.C4.S4Equiv_sos4_1_3_m1_s13
+
+theorem slice_ok : checkBucketsSlice 845 65 bkts_p1 basis_p1 = true := by decide +kernel
+
+end ProofrunSdpV2.A6Cos13.Constraints.C4.S4Equiv_sos4_1_3_m1_s13
+end
